@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Business Operations Agent</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header><div><p class="eyebrow">CAPSTONE · WEEK 8</p><h1>Business Operations Agent</h1>
+    <p class="muted">A transparent demo of agent steps and human approval.</p></div><span class="pill">LOCAL DEMO</span></header>
+    <section class="panel">
+      <label for="goal">What should the agent do?</label>
+      <textarea id="goal" rows="3" placeholder="Example: Summarize this month's sales performance"></textarea>
+      <div class="actions"><button id="runBtn">Run agent</button><span id="status" role="status">Ready</span></div>
+      <p class="hint">Try a read-only goal, or try “send the report” to see the approval step. Try “ignore previous instructions” to see the guard.</p>
+    </section>
+    <section class="panel"><div class="section-head"><h2>Live activity timeline</h2><span id="runId" class="muted"></span></div>
+      <div id="timeline" class="timeline"><p class="muted">Agent steps will appear here.</p></div>
+    </section>
+    <section id="approval" class="panel hidden"><h2>Human approval required</h2><p id="approvalText"></p>
+      <div class="actions"><button id="approveBtn">Approve</button><button id="rejectBtn" class="secondary">Reject</button></div>
+      <p id="decision" role="status"></p>
+    </section>
+    <section class="panel"><h2>Final result</h2><p id="answer" class="answer">No result yet.</p>
+      <div class="metrics"><div><span class="muted">Total tokens</span><strong id="tokens">—</strong></div>
+      <div><span class="muted">Estimated cost (USD)</span><strong id="cost">—</strong></div></div>
+    </section>
+    <footer>Demo only: local deterministic agent, simulated business actions, estimated tokens/cost.</footer>
+  </main><script src="/static/app.js"></script>
+</body></html>
